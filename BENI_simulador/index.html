@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Point Absorber - Brilliant Blue / Proyecto BENI</title>
+    <!-- Importar Chart.js para el gráfico en vivo -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <h1>Brilliant Blue Simulator <span>| Point Absorber & Red IA (Melinka)</span></h1>
+        <div class="status-indicator">
+            <span class="dot active"></span> Red Comercial: 50 Hz
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Panel de Controles Interactivos -->
+        <aside class="sidebar">
+            <h2>Controles del Entorno</h2>
+            
+            <div class="control-group">
+                <label for="waveHeight">Altura de la Ola (m): <span id="valHeight">2.0</span></label>
+                <input type="range" id="waveHeight" min="0.5" max="4.0" step="0.1" value="2.0">
+            </div>
+
+            <div class="control-group">
+                <label for="wavePeriod">Período de la Ola (s): <span id="valPeriod">6.0</span></label>
+                <input type="range" id="wavePeriod" min="2.0" max="10.0" step="0.5" value="6.0">
+            </div>
+
+            <div class="control-group">
+                <label for="ptoDamping">Amortiguamiento PTO: <span id="valPTO">50</span>%</label>
+                <input type="range" id="ptoDamping" min="10" max="100" step="5" value="50">
+            </div>
+
+            <div class="electrical-stage">
+                <h3>Acondicionamiento (AC → DC → AC)</h3>
+                <div class="stage-step" id="stage-ac">1. Generador Lineal (AC Variable)</div>
+                <div class="stage-step" id="stage-dc">2. Bus DC / Batería (Estable)</div>
+                <div class="stage-step" id="stage-out">3. Inversor a Red (50 Hz)</div>
+            </div>
+            
+            <!-- Panel Lateral de IA -->
+            <div class="alerts-panel">
+                <h2>Alertas IA y Predicción (48h)</h2>
+                <div class="alerts-container" id="alerts-container">
+                    <!-- Las alertas se inyectarán aquí vía JavaScript -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Panel Principal: Animación, Telemetría, Gráficos y Plano -->
+        <main class="main-content">
+            <section class="canvas-panel">
+                <h2>Simulación Visual Interactiva</h2>
+                <canvas id="oceanCanvas" width="800" height="300"></canvas>
+            </section>
+
+            <section class="monitoring-panel">
+                <h2>Telemetría en Vivo (Sensores Virtuales)</h2>
+                <div class="grid-3">
+                    <div class="data-card">
+                        <h4>Fuerza PTO (kN)</h4>
+                        <p class="data-value"><span id="ptoForce">0.0</span></p>
+                    </div>
+                    <div class="data-card">
+                        <h4>Aceleración (m/s²)</h4>
+                        <p class="data-value"><span id="acceleration">0.0</span></p>
+                    </div>
+                    <div class="data-card success-card">
+                        <h4>Potencia Generada (kW)</h4>
+                        <p class="data-value"><span id="powerGen">0.0</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gráfico de Potencia en Tiempo Real -->
+            <section class="chart-panel">
+                <h2>Curva de Generación Eléctrica en Tiempo Real</h2>
+                <div class="chart-container">
+                    <canvas id="powerChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Panel del Plano Técnico (Blueprint) -->
+            <section class="blueprint-panel">
+                <h2>Plano Técnico de Ingeniería: Proyecto BENI</h2>
+                <div class="blueprint-container">
+                    <svg viewBox="0 0 800 1000" class="blueprint-svg">
+                        <!-- Cuadrícula de fondo estilo plano -->
+                        <defs>
+                            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                <rect width="40" height="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                            </pattern>
+                            <pattern id="grid-small" width="10" height="10" patternUnits="userSpaceOnUse">
+                                <rect width="10" height="10" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
+                            </pattern>
+                        </defs>
+                        <rect width="100%" height="100%" fill="#0a2540" />
+                        <rect width="100%" height="100%" fill="url(#grid-small)" />
+                        <rect width="100%" height="100%" fill="url(#grid)" />
+
+                        <!-- Nivel del Mar -->
+                        <line x1="50" y1="250" x2="750" y2="250" stroke="#38bdf8" stroke-width="3" stroke-dasharray="10,5"/>
+                        <text x="60" y="240" fill="#38bdf8" font-family="monospace" font-size="16">NIVEL MEDIO DEL MAR (NMM)</text>
+                        
+                        <!-- Eje Central -->
+                        <line x1="400" y1="50" x2="400" y2="950" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-dasharray="15,10,5,10"/>
+
+                        <!-- Estructura Principal de la Boya (SPAR) -->
+                        <path d="M 320 200 L 480 200 L 480 800 L 320 800 Z" fill="rgba(255,255,255,0.05)" stroke="#ffffff" stroke-width="2"/>
+                        
+                        <!-- Cámara OWC (Interior) -->
+                        <path d="M 340 250 L 460 250 L 460 600 L 340 600 Z" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,5"/>
+                        
+                        <!-- Aerogenerador Savonius (Tope) -->
+                        <path d="M 360 80 L 440 80 L 440 200 L 360 200 Z" fill="none" stroke="#ffffff" stroke-width="2"/>
+                        <line x1="400" y1="80" x2="400" y2="200" stroke="#ffffff" stroke-width="2"/>
+                        <path d="M 360 80 Q 400 120 440 80" fill="none" stroke="#ffffff" stroke-width="1"/>
+                        <path d="M 360 140 Q 400 180 440 140" fill="none" stroke="#ffffff" stroke-width="1"/>
+                        
+                        <!-- Antena y Baliza -->
+                        <line x1="400" y1="80" x2="400" y2="30" stroke="#ffffff" stroke-width="3"/>
+                        <circle cx="400" cy="30" r="5" fill="#fbbf24"/>
+                        <circle cx="360" cy="80" r="4" fill="#ef4444"/>
+                        
+                        <!-- Turbina Wells -->
+                        <rect x="360" y="220" width="80" height="30" fill="none" stroke="#fde047" stroke-width="2"/>
+                        <line x1="360" y1="220" x2="440" y2="250" stroke="#fde047" stroke-width="1"/>
+                        <line x1="360" y1="250" x2="440" y2="220" stroke="#fde047" stroke-width="1"/>
+
+                        <!-- Compartimento Electrónico y Baterías -->
+                        <rect x="320" y="620" width="160" height="100" fill="none" stroke="#ffffff" stroke-width="2"/>
+                        <line x1="320" y1="670" x2="480" y2="670" stroke="#ffffff" stroke-width="1" stroke-dasharray="4,4"/>
+
+                        <!-- Heave Plate -->
+                        <rect x="250" y="760" width="300" height="15" fill="#ffffff"/>
+                        
+                        <!-- Lastre Inferior -->
+                        <path d="M 320 800 L 480 800 L 450 860 L 350 860 Z" fill="none" stroke="#ffffff" stroke-width="2"/>
+                        <line x1="350" y1="860" x2="450" y2="860" stroke="#ffffff" stroke-width="4"/>
+
+                        <!-- Sistema de Fondeo -->
+                        <path d="M 350 860 Q 250 900 150 950" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="10,5"/>
+                        <path d="M 450 860 Q 550 900 650 950" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="10,5"/>
+
+                        <!-- COTAS Y ETIQUETAS -->
+                        <line x1="220" y1="80" x2="220" y2="860" stroke="#cbd5e1" stroke-width="1"/>
+                        <line x1="210" y1="80" x2="230" y2="80" stroke="#cbd5e1" stroke-width="1"/>
+                        <line x1="210" y1="860" x2="230" y2="860" stroke="#cbd5e1" stroke-width="1"/>
+                        <text x="200" y="470" fill="#cbd5e1" font-family="monospace" font-size="14" transform="rotate(-90 200,470)" text-anchor="middle">ALTURA TOTAL: 8.0 m</text>
+
+                        <line x1="320" y1="180" x2="480" y2="180" stroke="#cbd5e1" stroke-width="1"/>
+                        <line x1="320" y1="170" x2="320" y2="190" stroke="#cbd5e1" stroke-width="1"/>
+                        <line x1="480" y1="170" x2="480" y2="190" stroke="#cbd5e1" stroke-width="1"/>
+                        <text x="400" y="170" fill="#cbd5e1" font-family="monospace" font-size="14" text-anchor="middle">Ø 3.0 m</text>
+
+                        <line x1="440" y1="140" x2="520" y2="100" stroke="#ffffff" stroke-width="1"/>
+                        <text x="530" y="105" fill="#ffffff" font-family="monospace" font-size="14">Aerogenerador Savonius (2m)</text>
+                        <line x1="400" y1="50" x2="520" y2="50" stroke="#ffffff" stroke-width="1"/>
+                        <text x="530" y="55" fill="#ffffff" font-family="monospace" font-size="14">Antena GPS + Baliza LED</text>
+                        <line x1="440" y1="235" x2="520" y2="235" stroke="#fde047" stroke-width="1"/>
+                        <text x="530" y="240" fill="#fde047" font-family="monospace" font-size="14">Conversor Electromecánico</text>
+                        <line x1="460" y1="425" x2="520" y2="425" stroke="#38bdf8" stroke-width="1"/>
+                        <text x="530" y="420" fill="#38bdf8" font-family="monospace" font-size="14">Cámara de Aire / PTO</text>
+                        <line x1="480" y1="645" x2="520" y2="645" stroke="#ffffff" stroke-width="1"/>
+                        <text x="530" y="640" fill="#ffffff" font-family="monospace" font-size="14">Compartimento Electrónico</text>
+                        <line x1="550" y1="767" x2="580" y2="767" stroke="#ffffff" stroke-width="1"/>
+                        <text x="590" y="772" fill="#ffffff" font-family="monospace" font-size="14">Heave Plate (Ø 4.0 m)</text>
+                        <line x1="465" y1="830" x2="520" y2="830" stroke="#ffffff" stroke-width="1"/>
+                        <text x="530" y="835" fill="#ffffff" font-family="monospace" font-size="14">Lastre de Acero (5 Ton)</text>
+                    </svg>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

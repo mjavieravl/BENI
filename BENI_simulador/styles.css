@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root {
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+    --accent-blue: #0284c7;
+    --border-color: #e2e8f0;
+    --success: #10b981;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background-color: var(--bg-main); color: var(--text-dark); line-height: 1.6; }
+
+.navbar { background-color: var(--bg-card); padding: 1.2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); }
+.navbar h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.5px; }
+.navbar h1 span { font-weight: 300; color: var(--text-muted); font-size: 1rem; }
+
+.status-indicator { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; font-weight: 600; color: var(--success); }
+.dot { width: 12px; height: 12px; border-radius: 50%; background-color: var(--success); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
+
+.dashboard-container { display: flex; padding: 2rem; gap: 2rem; max-width: 1400px; margin: 0 auto; }
+.sidebar { width: 320px; display: flex; flex-direction: column; gap: 1.5rem; }
+.main-content { flex: 1; display: flex; flex-direction: column; gap: 2rem; }
+
+.canvas-panel, .monitoring-panel, .chart-panel, .blueprint-panel, .alerts-panel { background-color: var(--bg-card); padding: 1.8rem; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+h2 { font-size: 1.1rem; font-weight: 600; color: var(--text-dark); margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.8rem; }
+
+/* Controles Interactivos (Sliders) */
+.control-group { background-color: #f8fafc; padding: 1.2rem; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 1rem;}
+.control-group label { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.8rem; color: var(--text-dark); }
+.control-group input[type="range"] { width: 100%; cursor: pointer; accent-color: var(--accent-blue); }
+
+/* Etapas Eléctricas */
+.electrical-stage { background-color: var(--bg-card); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+.electrical-stage h3 { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); margin-bottom: 1rem; text-align: center; }
+.stage-step { background-color: #e0f2fe; color: #0369a1; padding: 0.8rem; border-radius: 8px; margin-bottom: 0.5rem; font-size: 0.85rem; font-weight: 600; text-align: center; border: 1px solid #bae6fd; transition: all 0.3s ease;}
+
+/* Alertas IA */
+.alerts-container { display: flex; flex-direction: column; gap: 0.8rem; max-height: 200px; overflow-y: auto; padding-right: 0.5rem; }
+.alert { padding: 1rem; border-radius: 8px; display: flex; flex-direction: column; font-size: 0.85rem; }
+.alert-time { font-size: 0.7rem; font-weight: 600; opacity: 0.7; margin-bottom: 0.2rem; text-transform: uppercase; }
+.alert-info { background-color: #e0f2fe; color: #0369a1; }
+.alert-preventive { background-color: #fef3c7; color: #b45309; }
+.alert-critical { background-color: #fee2e2; color: #b91c1c; }
+
+/* Lienzo Canvas */
+canvas#oceanCanvas { width: 100%; background-color: #e2e8f0; border-radius: 8px; display: block; border: 1px solid var(--border-color); }
+
+/* Grillas Telemetría */
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+.data-card { background-color: #f8fafc; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color); text-align: center; }
+.data-card h4 { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem; }
+.data-value { font-size: 2rem; font-weight: 700; color: var(--accent-blue); }
+.success-card { background-color: #ecfdf5; border-color: #a7f3d0; }
+.success-card .data-value { color: var(--success); }
+
+/* Gráfico Dinámico */
+.chart-container { width: 100%; height: 250px; position: relative; }
+
+/* Plano Técnico */
+.blueprint-container { width: 100%; border-radius: 12px; overflow: hidden; border: 2px solid #0f172a; box-shadow: inset 0 0 20px rgba(0,0,0,0.5); background-color: #0a2540; }
+.blueprint-svg { width: 100%; height: auto; display: block; }
